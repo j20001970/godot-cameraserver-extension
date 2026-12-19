@@ -46,8 +46,8 @@ public:
 	CameraFeedExtension(std::unique_ptr<extension::CameraFeed> impl);
 	~CameraFeedExtension();
 
-	bool set_format(int p_index, const Dictionary &p_parameters);
-	TypedArray<Dictionary> get_formats() const;
+	bool _set_format(int p_index, const Dictionary &p_parameters) override;
+	Array _get_formats() const override;
 
 	bool _activate_feed() override;
 	void _deactivate_feed() override;

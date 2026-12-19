@@ -1,7 +1,5 @@
 #include "camera_feed.h"
 
-#include "godot_cpp/core/class_db.hpp"
-
 namespace extension {
 CameraFeed::CameraFeed() :
 		this_(nullptr) {}
@@ -22,11 +20,7 @@ bool CameraFeed::activate_feed() { return true; }
 void CameraFeed::deactivate_feed() {}
 } // namespace extension
 
-void CameraFeedExtension::_bind_methods() {
-	ClassDB::bind_method(D_METHOD("set_format", "index", "parameters"), &CameraFeedExtension::set_format);
-	ClassDB::bind_method(D_METHOD("get_formats"), &CameraFeedExtension::get_formats);
-	ADD_PROPERTY(PropertyInfo(Variant::ARRAY, "formats"), "", "get_formats");
-}
+void CameraFeedExtension::_bind_methods() {}
 
 CameraFeedExtension::CameraFeedExtension(std::unique_ptr<extension::CameraFeed> impl) {
 	impl->set_this(this);
@@ -35,9 +29,9 @@ CameraFeedExtension::CameraFeedExtension(std::unique_ptr<extension::CameraFeed> 
 
 CameraFeedExtension::~CameraFeedExtension() = default;
 
-bool CameraFeedExtension::set_format(int p_index, const Dictionary &p_parameters) { return impl->set_format(p_index, p_parameters); }
+bool CameraFeedExtension::_set_format(int p_index, const Dictionary &p_parameters) { return impl->set_format(p_index, p_parameters); }
 
-TypedArray<Dictionary> CameraFeedExtension::get_formats() const { return impl->get_formats(); }
+Array CameraFeedExtension::_get_formats() const { return impl->get_formats(); }
 
 bool CameraFeedExtension::_activate_feed() { return impl->activate_feed(); }
 

@@ -142,7 +142,7 @@ void CameraServerLinux::access_camera() {
 	String token = DesktopPortal::get_request_token();
 	DesktopPortal::portal_signal_subscribe(token, on_permission_callback, this);
 	g_variant_builder_init(&builder, G_VARIANT_TYPE_VARDICT);
-	g_variant_builder_add(&builder, "{sv}", "handle_token", g_variant_new_string(token.utf8()));
+	g_variant_builder_add(&builder, "{sv}", "handle_token", g_variant_new_string(token.utf8().get_data()));
 	parameters = g_variant_new("(a{sv})", &builder);
 	g_dbus_proxy_call_sync(proxy, "AccessCamera", parameters, G_DBUS_CALL_FLAGS_NONE, -1, nullptr, &err);
 	if (err) {

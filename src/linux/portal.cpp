@@ -40,7 +40,7 @@ void DesktopPortal::portal_signal_subscribe(const String &token, GDBusSignalCall
 			DesktopPortal::get_dbus_session(),
 			"org.freedesktop.portal.Desktop",
 			"org.freedesktop.portal.Request",
-			"Response", object_path.utf8(), nullptr,
+			"Response", object_path.utf8().get_data(), nullptr,
 			G_DBUS_SIGNAL_FLAGS_NO_MATCH_RULE,
 			callback, user_data, nullptr);
 	g_main_context_pop_thread_default(ctx);
